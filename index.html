@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>موقعي</title>
+</head>
+<body dir="rtl">
+
+<h1>تجربة معرفة الموقع</h1>
+<p>اضغط على الزر لعرض موقعك بموافقتك.</p>
+
+<button onclick="showLocation()">
+عرض الموقع
+</button>
+
+<p id="result"></p>
+
+<script>
+function showLocation() {
+  navigator.geolocation.getCurrentPosition(
+    function(position) {
+      let lat = position.coords.latitude;
+      let lon = position.coords.longitude;
+
+      document.getElementById("result").innerHTML =
+      `<a href="https://www.google.com/maps?q=${lat},${lon}">
+      اضغط هنا لفتح الخريطة</a>`;
+    },
+    function() {
+      document.getElementById("result").textContent =
+      "لم تتم مشاركة الموقع";
+    }
+  );
+}
+</script>
+
+</body>
+</html>
